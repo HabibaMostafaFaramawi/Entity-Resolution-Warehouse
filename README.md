@@ -152,11 +152,9 @@ writes `warehouse.duckdb` next to the notebook.
 
 ### Screenshots
 
-Put the three screenshots in `docs/` and they render here:
+The dashboard screenshots below show the headline numbers, stage funnel, and configuration comparison.
 
 ![Headline numbers and stage funnel](docs/dashboard-1-headline-funnel.png)
-
-![Price gap and golden products](docs/dashboard-2-price-gap-browse.png)
 
 ![Configuration comparison](docs/dashboard-3-config-comparison.png)
 
