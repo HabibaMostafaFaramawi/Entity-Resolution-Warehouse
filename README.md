@@ -118,6 +118,48 @@ Outputs land next to the notebook: `warehouse.duckdb` (the DuckDB database with 
 
 Requirements: Python 3.10+, and the packages in `requirements.txt` (`pyjedai`, `duckdb`, `pandas`, `numpy`, `matplotlib`). No GPU and no API keys.
 
+## Dashboard
+
+`app.py` is a small Streamlit app that reads `warehouse.duckdb` and shows what the
+resolution run produced:
+
+- headline numbers: source records, golden products, duplicates resolved, cluster F1;
+- the stage funnel: pairs surviving each stage, for both datasets;
+- the price gap inside matched products (count, average and largest gap);
+- a searchable view of the golden product dimension;
+- the selected configuration against the rejected alternatives.
+
+### Run it
+
+From the repository root, with `warehouse.duckdb` next to `app.py`:
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Then open http://localhost:8501. The app opens the warehouse read-only, needs no GPU
+and no internet, and starts in a few seconds.
+
+If the database is somewhere else, point the app at it:
+
+```bash
+ER_WAREHOUSE_DB=/path/to/warehouse.duckdb streamlit run app.py
+```
+
+The warehouse has to exist first: run `er_warehouse_final.ipynb` end to end, which
+writes `warehouse.duckdb` next to the notebook.
+
+### Screenshots
+
+Put the three screenshots in `docs/` and they render here:
+
+![Headline numbers and stage funnel](docs/dashboard-1-headline-funnel.png)
+
+![Price gap and golden products](docs/dashboard-2-price-gap-browse.png)
+
+![Configuration comparison](docs/dashboard-3-config-comparison.png)
+
 ## Reference
 
 Papadakis et al., *pyJedAI: a library with resolution-related structures and procedures for products*, INFORMS Journal on Computing (2024), doi:10.1287/ijoc.2023.0410.
