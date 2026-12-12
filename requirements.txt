@@ -1,0 +1,5 @@
+pyjedai
+duckdb
+pandas
+numpy
+matplotlib
