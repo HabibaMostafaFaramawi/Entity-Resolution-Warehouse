@@ -3,3 +3,4 @@ duckdb
 pandas
 numpy
 matplotlib
+streamlit>=1.36
