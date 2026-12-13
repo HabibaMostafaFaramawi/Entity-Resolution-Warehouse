@@ -17,7 +17,7 @@ This project runs an entity resolution (ER) pipeline over the two sources and wr
 
 Data: two product matching benchmarks, **Abt-Buy** (products from Abt.com and Buy.com) and **Amazon-Google** (software products), both taken from the pyJedAI repository.
 
-## Warehouse design
+## Warehouse designs
 
 Two schemas: `staging` for the raw rows and `dw` for the star schema.
 
